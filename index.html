@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe6ef">
+<title>A Little Birthday Surprise ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--pink:#f4a8c4;--deep:#a83f69;--ink:#5b3043;--cream:#fff8fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,#fff8fa,#ffe8f0 48%,#fff5f8);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 35%,#fff 0,#ffe7f0 50%,#f8bfd2 100%);transition:opacity .8s,visibility .8s}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-card{max-width:480px}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.7rem;color:#b96b89}
+.intro-card h1{font:italic 500 clamp(2.8rem,10vw,5rem)/1.05 'Playfair Display',serif;margin:18px 0;color:#9d4568}
+.intro-card p{color:#95677a;margin:0 0 28px}
+.primary{border:0;border-radius:999px;padding:14px 25px;background:#b94f79;color:white;box-shadow:0 10px 25px #c66c8c45;transition:.25s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 14px 28px #c66c8c60}
+main{max-width:1050px;margin:auto;padding:26px 20px 70px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 22px;font-size:.82rem;color:#a66b81}
+.music{border:1px solid #edc3d2;background:#fff9fb;color:#a24c70;border-radius:999px;padding:9px 13px}
+.hero{text-align:center;padding:28px 0 45px;position:relative}
+.hero h2{font:italic 500 clamp(2.6rem,8vw,5.6rem)/1.03 'Playfair Display',serif;color:#9e4568;margin:12px 0}
+.hero .sub{color:#a66b81;letter-spacing:.04em}
+.hero-photo{width:min(78vw,370px);height:460px;max-height:65vh;object-fit:cover;object-position:center 25%;border:9px solid #fff;border-radius:190px 190px 22px 22px;box-shadow:0 22px 55px #b75e8240;margin:28px auto 0;display:block}
+.float-heart{position:absolute;color:#e98eb0;animation:float 4s ease-in-out infinite;font-size:24px}
+.f1{left:10%;top:24%}.f2{right:12%;top:40%;animation-delay:1s}.f3{right:20%;top:9%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-16px) rotate(10deg)}}
+.section{padding:42px 0}
+.section-head{text-align:center;margin-bottom:24px}
+.section-head .eyebrow{margin-bottom:8px}
+.section-head h3{font:italic 500 clamp(2rem,6vw,3.3rem) 'Playfair Display',serif;margin:0;color:#9e4568}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.photo{position:relative;border:7px solid white;border-radius:18px;overflow:hidden;background:#f7d7e2;box-shadow:0 10px 28px #a94f7020;cursor:pointer;min-height:190px}
+.photo:nth-child(1){grid-column:span 7;height:360px}.photo:nth-child(2){grid-column:span 5;height:360px}
+.photo:nth-child(3){grid-column:span 4;height:300px}.photo:nth-child(4){grid-column:span 4;height:300px}.photo:nth-child(5){grid-column:span 4;height:300px}.photo:nth-child(6){grid-column:span 12;height:300px}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.photo:hover img{transform:scale(1.05)}
+.video-wrap{max-width:650px;margin:auto;padding:9px;background:#fff;border-radius:24px;box-shadow:0 16px 40px #a94f7020}
+video{width:100%;display:block;border-radius:17px;max-height:70vh;background:#2b1821}
+.caption{text-align:center;color:#a66b81;font-size:.9rem;margin-top:14px}
+.note{max-width:650px;margin:0 auto;background:#fff9fb;border:1px solid #f3d2df;border-radius:22px;padding:28px;text-align:center;box-shadow:0 12px 35px #a94f7015}
+.note .big{font:italic 500 2rem 'Playfair Display',serif;color:#a3486d;margin:0 0 10px}
+.note p{line-height:1.7;color:#95677a;margin:0}
+.cake-area{text-align:center}
+.cake{font-size:94px;line-height:1.2;filter:drop-shadow(0 10px 12px #a94f7025);transition:.3s}
+.cake.off{filter:grayscale(.3);transform:scale(.96)}
+.cake-area p{color:#a66b81}
+footer{text-align:center;padding:35px 0 10px;color:#b47a91;font:italic 1.2rem 'Playfair Display',serif}
+#lightbox{position:fixed;inset:0;background:#29121de8;z-index:30;display:none;place-items:center;padding:20px}
+#lightbox.show{display:grid}
+#lightbox img{max-width:min(92vw,850px);max-height:86vh;object-fit:contain;border:6px solid white;border-radius:12px}
+#lightbox button{position:absolute;right:22px;top:18px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:24px;color:#9e4568}
+.petal{position:fixed;top:-30px;z-index:10;pointer-events:none;animation:fall linear forwards;color:#e88bad}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(500deg);opacity:.15}}
+@media(max-width:650px){
+ main{padding:16px 14px 55px}.topline{font-size:.72rem}.hero{padding-top:25px}
+ .hero-photo{height:390px;width:min(82vw,330px)}
+ .photo:nth-child(n){grid-column:span 6;height:240px}
+ .photo:nth-child(1),.photo:nth-child(6){grid-column:span 12;height:300px}
+ .gallery{gap:10px}.note{padding:23px 18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="intro-card">
+    <div class="eyebrow">a tiny surprise, made with love</div>
+    <h1>For someone<br>one of a kind ♡</h1>
+    <p>There’s a little something waiting for you…</p>
+    <button class="primary" id="openBtn">Open your surprise ✨</button>
+  </div>
+</div>
+
+<main>
+  <div class="topline"><span>♡ a little world made for you</span><button class="music" id="musicBtn">♫ Play music</button></div>
+  <section class="hero">
+    <span class="float-heart f1">♡</span><span class="float-heart f2">✿</span><span class="float-heart f3">♡</span>
+    <div class="eyebrow">30 · 11 · 2026</div>
+    <h2>Happy Birthday,<br>Beautiful</h2>
+    <div class="sub">Today is all about you 🌷</div>
+    <img class="hero-photo" src="assets/01-pink-princess.jpeg" alt="Birthday girl in a pink dress">
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="eyebrow">little moments, lovely memories</div><h3>You're a whole mood ♡</h3></div>
+    <div class="gallery">
+      <div class="photo"><img src="assets/02-pink-rose.jpeg" alt="Pink dress and rose"></div>
+      <div class="photo"><img src="assets/03-red-saree.jpeg" alt="Red saree portrait"></div>
+      <div class="photo"><img src="assets/04-sweet-moments.jpeg" alt="Sweet memory collage"></div>
+      <div class="photo"><img src="assets/05-black-elegance.jpeg" alt="Black saree portrait"></div>
+      <div class="photo"><img src="assets/06-cute-smile.jpeg" alt="A cute smile"></div>
+      <div class="photo"><img src="assets/01-pink-princess.jpeg" alt="Pink princess look"></div>
+    </div>
+    <div class="caption">Tap any picture to see it closer ✨</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="eyebrow">press play</div><h3>A little memory 🎞</h3></div>
+    <div class="video-wrap"><video controls playsinline preload="metadata" poster="assets/01-pink-princess.jpeg"><source src="assets/birthday-memory.mp4" type="video/mp4">Your browser does not support this video.</video></div>
+    <div class="caption">One more moment worth keeping.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="eyebrow">just a little note</div><h3>From my heart 💌</h3></div>
+    <div class="note">
+      <div class="big">Keep shining, always.</div>
+      <p>May your day be as lovely as your smile, and your year be full of little things that make you happy. You deserve all the magic. ♡</p>
+    </div>
+  </section>
+
+  <section class="section cake-area">
+    <div class="section-head"><div class="eyebrow">make a wish</div><h3>One last little surprise</h3></div>
+    <div class="cake" id="cake">🎂</div>
+    <p id="cakeText">Tap the cake and make a wish ✨</p>
+    <button class="primary" id="wishBtn">Make a wish ♡</button>
+  </section>
+  <footer>made with a little extra love ♡</footer>
+</main>
+
+<div id="lightbox"><button aria-label="Close">×</button><img alt="Expanded memory"></div>
+<script>
+const intro=document.getElementById('intro');
+document.getElementById('openBtn').addEventListener('click',()=>{
+  intro.classList.add('hide'); petals(24);
+});
+const lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img');
+document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{
+  lbImg.src=img.src; lb.classList.add('show');
+}));
+lb.addEventListener('click',()=>lb.classList.remove('show'));
+let audioCtx=null, musicOn=false, musicTimer=null, noteIndex=0;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+function playNote(){
+  if(!audioCtx||!musicOn)return;
+  const now=audioCtx.currentTime, osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+  osc.type='sine'; osc.frequency.value=notes[noteIndex++%notes.length];
+  gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.85);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.9);
+}
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+  const btn=document.getElementById('musicBtn');
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')await audioCtx.resume();
+  musicOn=!musicOn;
+  if(musicOn){playNote();musicTimer=setInterval(playNote,620);btn.textContent='♫ Pause music'}
+  else{clearInterval(musicTimer);btn.textContent='♫ Play music'}
+});
+function petals(n){
+ for(let i=0;i<n;i++){const p=document.createElement('div');p.className='petal';p.textContent=Math.random()>.5?'✿':'♡';p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*18)+'px';p.style.animationDuration=(5+Math.random()*6)+'s';p.style.setProperty('--drift',(Math.random()*160-80)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),12000)}
+}
+document.getElementById('wishBtn').addEventListener('click',()=>{
+ const cake=document.getElementById('cake');cake.classList.toggle('off');
+ document.getElementById('cakeText').textContent=cake.classList.contains('off')?'Wish made! May it come true ✨':'Tap the cake and make a wish ✨';
+ petals(35);
+});
+</script>
+</body>
+</html>
