@@ -68,6 +68,10 @@ footer{text-align:center;padding:35px 0 10px;color:#b47a91;font:italic 1.2rem 'P
 </style>
 </head>
 <body>
+
+<!-- 🎵 YOUR SONG: put your mp3 inside the assets folder and change the file name below if needed -->
+<audio id="bgSong" src="assets/song.mp3" loop preload="auto"></audio>
+
 <div id="intro">
   <div class="intro-card">
     <div class="eyebrow">a tiny surprise, made with love</div>
@@ -81,7 +85,7 @@ footer{text-align:center;padding:35px 0 10px;color:#b47a91;font:italic 1.2rem 'P
   <div class="topline"><span>♡ a little world made for you</span><button class="music" id="musicBtn">♫ Play music</button></div>
   <section class="hero">
     <span class="float-heart f1">♡</span><span class="float-heart f2">✿</span><span class="float-heart f3">♡</span>
-    <div class="eyebrow">30 · 11 · 2026</div>
+    <div class="eyebrow">01 · 12 · 2026</div>
     <h2>Happy Birthday,<br>Beautiful</h2>
     <div class="sub">Today is all about you 🌷</div>
     <img class="hero-photo" src="assets/01-pink-princess.jpeg" alt="Birthday girl in a pink dress">
@@ -102,7 +106,7 @@ footer{text-align:center;padding:35px 0 10px;color:#b47a91;font:italic 1.2rem 'P
 
   <section class="section">
     <div class="section-head"><div class="eyebrow">press play</div><h3>A little memory 🎞</h3></div>
-    <div class="video-wrap"><video controls playsinline preload="metadata" poster="assets/01-pink-princess.jpeg"><source src="assets/birthday-memory.mp4" type="video/mp4">Your browser does not support this video.</video></div>
+    <div class="video-wrap"><video id="memoryVideo" controls playsinline preload="metadata" poster="assets/01-pink-princess.jpeg"><source src="assets/birthday-memory.mp4" type="video/mp4">Your browser does not support this video.</video></div>
     <div class="caption">One more moment worth keeping.</div>
   </section>
 
@@ -124,40 +128,77 @@ footer{text-align:center;padding:35px 0 10px;color:#b47a91;font:italic 1.2rem 'P
 </main>
 
 <div id="lightbox"><button aria-label="Close">×</button><img alt="Expanded memory"></div>
+
 <script>
-const intro=document.getElementById('intro');
-document.getElementById('openBtn').addEventListener('click',()=>{
-  intro.classList.add('hide'); petals(24);
+const intro = document.getElementById('intro');
+const song = document.getElementById('bgSong');
+const musicBtn = document.getElementById('musicBtn');
+const video = document.getElementById('memoryVideo');
+let musicOn = false;          // does the person want music on?
+let resumeAfterVideo = false; // song was playing when video started
+
+song.volume = 0.7; // change between 0.0 and 1.0
+
+function setMusic(on){
+  musicOn = on;
+  if(on){
+    const p = song.play();
+    if(p && p.catch) p.catch(()=>{ musicOn = false; musicBtn.textContent = '♫ Play music'; });
+    musicBtn.textContent = '♫ Pause music';
+  } else {
+    song.pause();
+    musicBtn.textContent = '♫ Play music';
+  }
+}
+
+// Open the surprise: hide intro, drop petals, start the song
+document.getElementById('openBtn').addEventListener('click', ()=>{
+  intro.classList.add('hide');
+  petals(24);
+  setMusic(true);
 });
-const lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img');
-document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{
-  lbImg.src=img.src; lb.classList.add('show');
+
+// Music button
+musicBtn.addEventListener('click', ()=> setMusic(!musicOn));
+
+// Pause the song while the video plays, then bring it back
+video.addEventListener('play', ()=>{
+  if(musicOn && !song.paused){ resumeAfterVideo = true; song.pause(); }
+});
+['pause','ended'].forEach(ev=>{
+  video.addEventListener(ev, ()=>{
+    if(resumeAfterVideo && musicOn){ resumeAfterVideo = false; song.play().catch(()=>{}); }
+  });
+});
+
+// Photo lightbox
+const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click', ()=>{
+  lbImg.src = img.src; lb.classList.add('show');
 }));
-lb.addEventListener('click',()=>lb.classList.remove('show'));
-let audioCtx=null, musicOn=false, musicTimer=null, noteIndex=0;
-const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
-function playNote(){
-  if(!audioCtx||!musicOn)return;
-  const now=audioCtx.currentTime, osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-  osc.type='sine'; osc.frequency.value=notes[noteIndex++%notes.length];
-  gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.85);
-  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.9);
-}
-document.getElementById('musicBtn').addEventListener('click',async()=>{
-  const btn=document.getElementById('musicBtn');
-  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==='suspended')await audioCtx.resume();
-  musicOn=!musicOn;
-  if(musicOn){playNote();musicTimer=setInterval(playNote,620);btn.textContent='♫ Pause music'}
-  else{clearInterval(musicTimer);btn.textContent='♫ Play music'}
-});
+lb.addEventListener('click', ()=>lb.classList.remove('show'));
+
+// Falling petals
 function petals(n){
- for(let i=0;i<n;i++){const p=document.createElement('div');p.className='petal';p.textContent=Math.random()>.5?'✿':'♡';p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*18)+'px';p.style.animationDuration=(5+Math.random()*6)+'s';p.style.setProperty('--drift',(Math.random()*160-80)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),12000)}
+  for(let i=0;i<n;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = Math.random()>.5 ? '✿' : '♡';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.fontSize = (12 + Math.random()*18) + 'px';
+    p.style.animationDuration = (5 + Math.random()*6) + 's';
+    p.style.setProperty('--drift', (Math.random()*160 - 80) + 'px');
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 12000);
+  }
 }
-document.getElementById('wishBtn').addEventListener('click',()=>{
- const cake=document.getElementById('cake');cake.classList.toggle('off');
- document.getElementById('cakeText').textContent=cake.classList.contains('off')?'Wish made! May it come true ✨':'Tap the cake and make a wish ✨';
- petals(35);
+
+// Cake wish
+document.getElementById('wishBtn').addEventListener('click', ()=>{
+  const cake = document.getElementById('cake');
+  cake.classList.toggle('off');
+  document.getElementById('cakeText').textContent = cake.classList.contains('off') ? 'Wish made! May it come true ✨' : 'Tap the cake and make a wish ✨';
+  petals(35);
 });
 </script>
 </body>
